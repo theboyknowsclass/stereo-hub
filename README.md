@@ -1,4 +1,4 @@
-# stereo-hub
+# stereo-hub-control
 
 A small HTTP service and web remote for the **Stereo Hub** that ships with
 Buchardt Audio A500 / A700 speakers: a Platin (Hansong) WiSA transmitter built
@@ -23,10 +23,10 @@ own push messages, and exposes that over HTTP:
 ### Docker (recommended)
 
 ```bash
-docker run -d --name stereo-hub -p 8080:8080 \
+docker run -d --name stereo-hub-control -p 8080:8080 \
   -e STEREO_HUB_HOST=192.168.1.50 \
   --restart unless-stopped \
-  ghcr.io/theboyknowsclass/stereo-hub:latest
+  ghcr.io/theboyknowsclass/stereo-hub-control:latest
 ```
 
 Or with the included [compose.yml](compose.yml): copy
@@ -47,7 +47,7 @@ usually shows up under the name you gave it in the vendor's app, or as
 different subnet from your PC. The service only needs to be able to reach it.
 
 If the page says **hub offline (address)**, the service can't reach that
-address on TCP 50006 and 7777. `docker logs stereo-hub` shows each connect
+address on TCP 50006 and 7777. `docker logs stereo-hub-control` shows each connect
 attempt.
 
 Images are built for `linux/amd64` and `linux/arm64` on every push to `main`
@@ -58,7 +58,7 @@ Images are built for `linux/amd64` and `linux/arm64` on every push to `main`
 ```bash
 python -m venv .venv
 .venv/bin/pip install -e .
-STEREO_HUB_HOST=192.168.1.50 .venv/bin/stereo-hub
+STEREO_HUB_HOST=192.168.1.50 .venv/bin/stereo-hub-control
 ```
 
 ## Configuration
@@ -66,7 +66,7 @@ STEREO_HUB_HOST=192.168.1.50 .venv/bin/stereo-hub
 | Variable | Default | |
 | --- | --- | --- |
 | `STEREO_HUB_HOST` | *(discover)* | The hub's IP address, e.g. `192.168.1.50`. Strongly recommended: give the hub a DHCP reservation and set this. The service logs whether it connected; `docker logs` shows it. |
-| `STEREO_HUB_PORT` | `8080` | Host port in [compose.yml](compose.yml). |
+| `STEREO_HUB_CONTROL_PORT` | `8080` | Host port in [compose.yml](compose.yml). |
 | `PORT` | `8080` | Port the service listens on inside the container. |
 | `BIND_HOST` | `0.0.0.0` | Address the service listens on. |
 | `LOG_LEVEL` | `info` | |

@@ -10,7 +10,7 @@ def main() -> None:
     # aiolibresync's visible in `docker logs` too.
     logging.basicConfig(level=level, format="%(levelname)s:     %(name)s: %(message)s")
     uvicorn.run(
-        "stereo_hub.app:app",
+        "stereo_hub_control.app:app",
         host=os.environ.get("BIND_HOST", "0.0.0.0"),
         port=int(os.environ.get("PORT", "8080")),
         log_level=level.lower(),

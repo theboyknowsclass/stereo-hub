@@ -177,7 +177,7 @@ def create_app(client: HubClient | None = None) -> FastAPI:
             unsubscribe()
             await hub.async_disconnect()
 
-    app = FastAPI(title="Stereo Hub", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="Stereo Hub Control", version="0.1.0", lifespan=lifespan)
 
     def hub_of(request: Request) -> HubClient:
         return request.app.state.hub
@@ -198,7 +198,7 @@ def create_app(client: HubClient | None = None) -> FastAPI:
 
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
     async def index() -> str:
-        return (files("stereo_hub") / "static" / "index.html").read_text(encoding="utf-8")
+        return (files("stereo_hub_control") / "static" / "index.html").read_text(encoding="utf-8")
 
     @app.get("/healthz")
     async def healthz(request: Request) -> dict[str, Any]:
