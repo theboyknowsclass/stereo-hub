@@ -4,7 +4,7 @@ import pytest
 from aiolibresync import DeviceState, NotConnectedError, Source
 from fastapi.testclient import TestClient
 
-from stereo_hub.app import create_app
+from stereo_hub_control.app import create_app
 
 SOURCES = (Source(0, "Streaming"), Source(1, "HDMI"), Source(2, "Optical"))
 
@@ -101,7 +101,7 @@ def test_lifespan_connects_and_disconnects(hub: FakeHub) -> None:
 def test_index_page(client: TestClient) -> None:
     res = client.get("/")
     assert res.status_code == 200
-    assert "<title>Stereo Hub</title>" in res.text
+    assert "<title>Stereo Hub Control</title>" in res.text
 
 
 def test_healthz(client: TestClient) -> None:
@@ -182,7 +182,7 @@ def test_hub_offline_is_503() -> None:
 
 def test_connection_changes_are_logged(caplog) -> None:
     hub = FakeHub(available=False)
-    with caplog.at_level("INFO", logger="stereo_hub.app"), TestClient(create_app(hub)):
+    with caplog.at_level("INFO", logger="stereo_hub_control.app"), TestClient(create_app(hub)):
         hub._set(available=True)
         hub._set(volume=30)  # no change in availability: not logged again
         hub._set(available=False)
